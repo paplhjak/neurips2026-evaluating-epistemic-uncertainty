@@ -1,0 +1,12 @@
+subensemble_tu mice_bone 1
+subensemble_tu mice_bone 2
+subensemble_tu mice_bone 3
+subensemble_tu pig 1
+subensemble_tu pig 2
+subensemble_tu pig 3
+subensemble_tu turkey 1
+subensemble_tu turkey 2
+subensemble_tu turkey 3
+subensemble_tu plankton 1
+subensemble_tu plankton 2
+subensemble_tu plankton 3

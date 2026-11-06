@@ -1,0 +1,24 @@
+# MC-Dropout method config.
+#
+# Wired to experiments.epistemic_eval.methods.mc_dropout via
+# `method_module`. Adding a new method needs only a new config file
+# with a new method_module string; the fit and extract scripts stay
+# unchanged.
+
+name: mc_dropout
+method_module: experiments.epistemic_eval.methods.mc_dropout
+
+# Cache schema declaration. compute_decomposition.py reads this
+# field to dispatch to the right per-schema decomposition function.
+# A method config without this field defaults to "logits_nks".
+output_schema: logits_nks
+
+# n_samples: stochastic forward passes at extraction time (S in the
+# cached (N, K, S) logits). classifier_dropout_p: dropout probability
+# that probly's dropout transformation inserts before the Linear
+# layers of the stage-1 classifier (full_network mode).
+# head_dropout_p: dropout of the MlpHead (linear_probe mode).
+
+n_samples: 20
+classifier_dropout_p: 0.1
+head_dropout_p: 0.1

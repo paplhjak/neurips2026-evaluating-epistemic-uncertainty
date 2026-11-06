@@ -1,0 +1,12 @@
+swag_tu mice_bone 1
+swag_tu mice_bone 2
+swag_tu mice_bone 3
+swag_tu pig 1
+swag_tu pig 2
+swag_tu pig 3
+swag_tu turkey 1
+swag_tu turkey 2
+swag_tu turkey 3
+swag_tu plankton 1
+swag_tu plankton 2
+swag_tu plankton 3

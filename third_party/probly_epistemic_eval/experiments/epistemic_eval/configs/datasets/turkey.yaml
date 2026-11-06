@@ -1,0 +1,53 @@
+# Turkey dataset config (DCIC family).
+#
+# Turkey consists of farm imagery for turkey injury classification,
+# 3-class severity, ~8 040 images at 192x192 native resolution with
+# the annotator distributions of the DCIC release (Schmarje et al.
+# 2022).
+#
+# Recipe shared by all DCIC datasets (fields explained in
+# plankton.yaml): the base classifier is an ImageNet-pretrained
+# ResNet-18 fine-tuned on the annotator distributions with AdamW and
+# early stopping on a validation split of the training folds; the
+# methods that train the network use SGD with
+# ``training.method_overrides``. The seed selects the test fold.
+
+name: turkey
+family: dcic
+loader:
+  module: probly.datasets.torch
+  class: Turkey
+  dcic_name: Turkey
+loader_kwargs:
+  root: data
+supported_losses: [cross_entropy, zero_one]
+extraction_mode: full_network
+classifier:
+  architecture: torchvision.models.resnet18
+  pretrained: true
+  pretrained_classifier_path: null
+  num_classes: 3
+training:
+  optimizer: adamw
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  batch_size: 32
+  epochs: 100
+  patience: 20
+  val_fraction: 0.1
+  num_workers: 0
+  schedule: cosine
+  augmentation:
+    horizontal_flip: true
+  method_overrides:
+    epochs: 100
+    lr: 3.0e-3
+    momentum: 0.9
+    nesterov: false
+    weight_decay: 1.0e-4
+metadata:
+  num_classes: 3
+  notes: >-
+    DCIC Turkey release (Zenodo records/7180818). Native 192x192;
+    upscaled to 224x224 by the DCIC adapter. Test fold rotates per
+    seed.

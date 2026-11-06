@@ -1,0 +1,139 @@
+{
+ "created": "2026-07-24",
+ "project": "probly/cifar10-benchmark",
+ "purpose": "verification probe: strict-load + golden-metric gate",
+ "entries": [
+  {
+   "run_id": "l9roi7fr",
+   "run_name": "base_resnet18_cifar10_l9roi7fr",
+   "method": "base",
+   "seed": 1,
+   "artifact": "probly/cifar10-benchmark/base_resnet18_cifar10_1:v0",
+   "digest": "80593d1e0c8b96d77544efe1585db636",
+   "size": 44778059,
+   "file": "base_resnet18_cifar10_1.pt",
+   "golden": {
+    "accuracy": 0.949999988079071,
+    "nll": 0.2069887667894363,
+    "ece": 0.033583469688892365
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.92403173,
+    "mnist": 0.94471062,
+    "cifar100": 0.8701476399999999,
+    "textures": 0.8911092021276596,
+    "places365": 0.8836802899999999
+   }
+  },
+  {
+   "run_id": "cvn3pe49",
+   "run_name": "base_resnet18_cifar10_cvn3pe49",
+   "method": "base",
+   "seed": 2,
+   "artifact": "probly/cifar10-benchmark/base_resnet18_cifar10_2:v0",
+   "digest": "f839c7c33ab215364b111979a3100f18",
+   "size": 44778059,
+   "file": "base_resnet18_cifar10_2.pt",
+   "golden": {
+    "accuracy": 0.9521999955177308,
+    "nll": 0.2137527167797089,
+    "ece": 0.030605098232626915
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.95005575,
+    "mnist": 0.94504566,
+    "cifar100": 0.8728852,
+    "textures": 0.9155448936170214,
+    "places365": 0.8883663700000001
+   }
+  },
+  {
+   "run_id": "7q8qor1o",
+   "run_name": "base_resnet18_cifar10_7q8qor1o",
+   "method": "base",
+   "seed": 3,
+   "artifact": "probly/cifar10-benchmark/base_resnet18_cifar10_3:v0",
+   "digest": "e926f82de893d058dc7e2e691dafd46b",
+   "size": 44778059,
+   "file": "base_resnet18_cifar10_3.pt",
+   "golden": {
+    "accuracy": 0.9490999579429626,
+    "nll": 0.2182628363370895,
+    "ece": 0.03448683023452759
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.92055479,
+    "mnist": 0.88273513,
+    "cifar100": 0.8717224200000001,
+    "textures": 0.9020477659574468,
+    "places365": 0.89293937
+   }
+  },
+  {
+   "run_id": "wsrsd2rs",
+   "run_name": "laplace_resnet18_cifar10_wsrsd2rs",
+   "method": "laplace",
+   "seed": 1,
+   "artifact": "probly/cifar10-benchmark/laplace_resnet18_cifar10_1:v4",
+   "digest": "79c1a93a4783a19a8a44d5d70542f875",
+   "size": 47426165,
+   "file": "laplace_resnet18_cifar10_1.pt",
+   "golden": {
+    "accuracy": 0.949999988079071,
+    "nll": 0.20695985853672028,
+    "ece": 0.03357474505901337
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.93008797,
+    "mnist": 0.91914476,
+    "cifar100": 0.87336302,
+    "textures": 0.901208244680851,
+    "places365": 0.87351332
+   }
+  },
+  {
+   "run_id": "gazkp8l1",
+   "run_name": "laplace_resnet18_cifar10_gazkp8l1",
+   "method": "laplace",
+   "seed": 2,
+   "artifact": "probly/cifar10-benchmark/laplace_resnet18_cifar10_2:v3",
+   "digest": "57177378463558d67537a75898915690",
+   "size": 47426165,
+   "file": "laplace_resnet18_cifar10_2.pt",
+   "golden": {
+    "accuracy": 0.952299952507019,
+    "nll": 0.21375907957553864,
+    "ece": 0.030708275735378265
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.93976473,
+    "mnist": 0.93084401,
+    "cifar100": 0.87302699,
+    "textures": 0.904226755319149,
+    "places365": 0.89050749
+   }
+  },
+  {
+   "run_id": "qd4nozkr",
+   "run_name": "laplace_resnet18_cifar10_qd4nozkr",
+   "method": "laplace",
+   "seed": 3,
+   "artifact": "probly/cifar10-benchmark/laplace_resnet18_cifar10_3:v3",
+   "digest": "3339b3e5c8135988f47fa002afe25f78",
+   "size": 47426165,
+   "file": "laplace_resnet18_cifar10_3.pt",
+   "golden": {
+    "accuracy": 0.9490999579429626,
+    "nll": 0.21825000643730164,
+    "ece": 0.034489382058382034
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.91574963,
+    "mnist": 0.8855279899999999,
+    "cifar100": 0.86960202,
+    "textures": 0.9026174468085104,
+    "places365": 0.8847584700000001
+   }
+  }
+ ]
+}

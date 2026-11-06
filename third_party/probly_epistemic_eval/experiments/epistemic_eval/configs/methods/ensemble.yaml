@@ -1,0 +1,44 @@
+# Deep Ensembles method config.
+#
+# Deep Ensembles (Lakshminarayanan et al. 2017), wired to
+# experiments.epistemic_eval.methods.ensemble via `method_module`.
+# Adding a new method needs only a new config file with a new
+# method_module string; the fit and extract scripts stay unchanged.
+#
+# `seed_strategy: derived`: the per-member seeds are derived from the
+# run's root seed via
+# experiments.epistemic_eval.methods._base.derive_member_seed (the
+# wrapper always does this; the field is not read).
+
+name: ensemble
+method_module: experiments.epistemic_eval.methods.ensemble
+
+# Cache schema declaration. compute_decomposition.py reads this
+# field to dispatch to the right per-schema decomposition function.
+# A method config without this field defaults to "logits_nks".
+output_schema: logits_nks
+
+# n_members is the number of members (S in the cached (N, K, S)
+# logits). head_dropout_p sets the dropout of the MlpHead in
+# linear_probe mode; classifier_dropout_p is not read by the ensemble
+# wrapper.
+n_members: 5
+seed_strategy: derived
+head_dropout_p: 0.1
+classifier_dropout_p: 0.0
+
+# Per-member training hyperparameters. The recipe (SGD with a cosine
+# schedule, as for the CIFAR-10H base classifier in cifar10h.yaml) is
+# shared by all methods that train the network, so that the methods
+# are compared under the same training recipe. A dataset's
+# ``training.method_overrides`` take precedence. ``_train_member``
+# reads ``epochs``, ``lr``, ``momentum``, ``nesterov``,
+# ``weight_decay`` and ``optimizer`` (default SGD); ``schedule`` is
+# documentation only (the wrapper always uses CosineAnnealingLR with
+# T_max == epochs).
+epochs: 200
+lr: 0.1
+momentum: 0.9
+nesterov: false
+weight_decay: 5.0e-4
+schedule: cosine

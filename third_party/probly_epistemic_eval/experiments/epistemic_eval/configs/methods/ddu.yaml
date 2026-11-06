@@ -1,0 +1,34 @@
+# DDU (Deep Deterministic Uncertainty) method config.
+#
+# Wraps probly's `ddu` (Mukhoti et al. 2023; single-pass classifier
+# with a post-hoc Gaussian mixture density head) via
+# experiments.epistemic_eval.methods.ddu.
+
+name: ddu
+method_module: experiments.epistemic_eval.methods.ddu
+
+# Cache schema declaration. compute_decomposition.py reads this
+# field to dispatch to the right per-schema decomposition function.
+output_schema: ddu_probs_density
+
+# Hyperparameters for training the classifier with spectral-normalized
+# hidden Linear/Conv2d layers; the density head is fit afterwards in
+# one pass over the training set. The recipe (SGD with a cosine
+# schedule, as for the CIFAR-10H base classifier in cifar10h.yaml) is
+# shared by all methods that train the network, so that the methods
+# are compared under the same training recipe; Mukhoti et al. (2023)
+# also train DDU with SGD. A dataset's ``training.method_overrides``
+# take precedence. The wrapper reads ``epochs``, ``lr``, ``momentum``,
+# ``nesterov``, ``weight_decay`` and ``optimizer`` (default SGD);
+# ``schedule`` is documentation only.
+epochs: 200
+lr: 0.1
+momentum: 0.9
+nesterov: false
+weight_decay: 5.0e-4
+schedule: cosine
+
+# Spectral-normalization coefficient (upper bound on the spectral norm
+# of each normalized layer, Mukhoti et al. 2023). 3.0 is probly's
+# default and the value used by Mukhoti et al. (2023) on CIFAR.
+sn_coeff: 3.0

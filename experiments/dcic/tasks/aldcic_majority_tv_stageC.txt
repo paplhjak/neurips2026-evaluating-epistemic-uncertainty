@@ -1,0 +1,12 @@
+treeversity_1 ensemble_tu 1
+treeversity_6 ensemble_tu 1
+treeversity_1 ensemble_tu 2
+treeversity_6 ensemble_tu 2
+treeversity_1 ensemble_tu 3
+treeversity_6 ensemble_tu 3
+treeversity_1 evidential_tu 1
+treeversity_6 evidential_tu 1
+treeversity_1 evidential_tu 2
+treeversity_6 evidential_tu 2
+treeversity_1 evidential_tu 3
+treeversity_6 evidential_tu 3

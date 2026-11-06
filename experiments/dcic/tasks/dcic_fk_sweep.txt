@@ -1,0 +1,20 @@
+bayesian mice_bone 1 majority kl1-p0.5 --kl-scale 1 --no-ood
+bayesian mice_bone 1 majority kl1-p0.05 --kl-scale 1 --prior-std 0.05 --posterior-std 0.001 --no-ood
+bayesian mice_bone 1 majority kl0.1-p0.5 --kl-scale 0.1 --no-ood
+bayesian mice_bone 1 majority kl0.1-p0.05 --kl-scale 0.1 --prior-std 0.05 --posterior-std 0.001 --no-ood
+bayesian mice_bone 1 majority kl0.01-p0.5 --kl-scale 0.01 --no-ood
+bayesian mice_bone 1 majority kl0.01-p0.05 --kl-scale 0.01 --prior-std 0.05 --posterior-std 0.001 --no-ood
+bayesian mice_bone 1 majority kl0.001-p0.5 --kl-scale 0.001 --no-ood
+bayesian mice_bone 1 majority kl0.001-p0.05 --kl-scale 0.001 --prior-std 0.05 --posterior-std 0.001 --no-ood
+subensemble mice_bone 1 majority linear --se-head linear --no-ood
+subensemble mice_bone 1 majority mlp_small --se-head mlp_small --no-ood
+bayesian benthic 1 majority kl1-p0.5 --kl-scale 1 --no-ood
+bayesian benthic 1 majority kl1-p0.05 --kl-scale 1 --prior-std 0.05 --posterior-std 0.001 --no-ood
+bayesian benthic 1 majority kl0.1-p0.5 --kl-scale 0.1 --no-ood
+bayesian benthic 1 majority kl0.1-p0.05 --kl-scale 0.1 --prior-std 0.05 --posterior-std 0.001 --no-ood
+bayesian benthic 1 majority kl0.01-p0.5 --kl-scale 0.01 --no-ood
+bayesian benthic 1 majority kl0.01-p0.05 --kl-scale 0.01 --prior-std 0.05 --posterior-std 0.001 --no-ood
+bayesian benthic 1 majority kl0.001-p0.5 --kl-scale 0.001 --no-ood
+bayesian benthic 1 majority kl0.001-p0.05 --kl-scale 0.001 --prior-std 0.05 --posterior-std 0.001 --no-ood
+subensemble benthic 1 majority linear --se-head linear --no-ood
+subensemble benthic 1 majority mlp_small --se-head mlp_small --no-ood

@@ -1,0 +1,1423 @@
+{
+ "created": "2026-07-24",
+ "project": "probly/cifar10-benchmark",
+ "purpose": "bridge manifest: core+extended panel checkpoints",
+ "entries": [
+  {
+   "run_id": "ytclgi6y",
+   "run_name": "batchensemble_resnet18_cifar10_ytclgi6y",
+   "method": "batchensemble",
+   "seed": 1,
+   "artifact": "probly/cifar10-benchmark/batchensemble_resnet18_cifar10_1:v0",
+   "digest": "e85438a0b2aa8373ba6b126e8c10e966",
+   "size": 45360500,
+   "file": "batchensemble_resnet18_cifar10_1.pt",
+   "method_config": {
+    "name": "batchensemble",
+    "label": "BatchEnsemble",
+    "train": {
+     "fast_weight_lr_multiplier": 0.25
+    },
+    "params": {
+     "init": "normal",
+     "r_std": 0.5,
+     "s_std": 0.5,
+     "r_mean": 1,
+     "s_mean": 1,
+     "num_members": 10,
+     "use_base_weights": true
+    }
+   },
+   "golden": {
+    "accuracy": 0.9347999691963196,
+    "nll": 0.21686042845249176,
+    "ece": 0.027073144912719727
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.91447355,
+    "mnist": 0.90832685,
+    "cifar100": 0.87741827,
+    "textures": 0.9035613829787236,
+    "places365": 0.8766810800000001
+   },
+   "sp_auroc": 0.007438119064320306
+  },
+  {
+   "run_id": "w25f59b7",
+   "run_name": "batchensemble_resnet18_cifar10_w25f59b7",
+   "method": "batchensemble",
+   "seed": 2,
+   "artifact": "probly/cifar10-benchmark/batchensemble_resnet18_cifar10_2:v0",
+   "digest": "f1ec1f82b3db10a1966ce14ea43ea9bb",
+   "size": 45360500,
+   "file": "batchensemble_resnet18_cifar10_2.pt",
+   "method_config": {
+    "name": "batchensemble",
+    "label": "BatchEnsemble",
+    "train": {
+     "fast_weight_lr_multiplier": 0.25
+    },
+    "params": {
+     "init": "normal",
+     "r_std": 0.5,
+     "s_std": 0.5,
+     "r_mean": 1,
+     "s_mean": 1,
+     "num_members": 10,
+     "use_base_weights": true
+    }
+   },
+   "golden": {
+    "accuracy": 0.9359999895095824,
+    "nll": 0.2090794742107391,
+    "ece": 0.020718242973089215
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.91906575,
+    "mnist": 0.9169642,
+    "cifar100": 0.8745890999999999,
+    "textures": 0.9082140425531916,
+    "places365": 0.87831731
+   },
+   "sp_auroc": 0.008136693068547522
+  },
+  {
+   "run_id": "ny56m5ma",
+   "run_name": "batchensemble_resnet18_cifar10_ny56m5ma",
+   "method": "batchensemble",
+   "seed": 3,
+   "artifact": "probly/cifar10-benchmark/batchensemble_resnet18_cifar10_3:v0",
+   "digest": "9a608ed2927eb8892f834d0d3e7664bd",
+   "size": 45360500,
+   "file": "batchensemble_resnet18_cifar10_3.pt",
+   "method_config": {
+    "name": "batchensemble",
+    "label": "BatchEnsemble",
+    "train": {
+     "fast_weight_lr_multiplier": 0.25
+    },
+    "params": {
+     "init": "normal",
+     "r_std": 0.5,
+     "s_std": 0.5,
+     "r_mean": 1,
+     "s_mean": 1,
+     "num_members": 10,
+     "use_base_weights": true
+    }
+   },
+   "golden": {
+    "accuracy": 0.9422999620437622,
+    "nll": 0.1990031898021698,
+    "ece": 0.022198256105184555
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.94393345,
+    "mnist": 0.90700045,
+    "cifar100": 0.87306272,
+    "textures": 0.9057996808510638,
+    "places365": 0.87270257
+   },
+   "sp_auroc": 0.0067636695946613635
+  },
+  {
+   "run_id": "j7hqjof6",
+   "run_name": "bayesian_resnet18_cifar10_j7hqjof6",
+   "method": "bayesian",
+   "seed": 1,
+   "artifact": "probly/cifar10-benchmark/bayesian_resnet18_cifar10_1:v0",
+   "digest": "108f58bf362c3f40f2c4d4706746c0e9",
+   "size": 178774319,
+   "file": "bayesian_resnet18_cifar10_1.pt",
+   "method_config": {
+    "name": "bayesian",
+    "label": "BNN (MFVI)",
+    "train": {
+     "samples": 1
+    },
+    "params": {
+     "prior_std": 0.5,
+     "prior_mean": 0,
+     "posterior_std": 0.05,
+     "use_base_weights": false
+    },
+    "active_learning": {
+     "num_samples": 50
+    }
+   },
+   "golden": {
+    "accuracy": 0.8486999869346619,
+    "nll": 0.5354493260383606,
+    "ece": 0.06380633264780045
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.7363545899999999,
+    "mnist": 0.80310539,
+    "cifar100": 0.8275333200000001,
+    "textures": 0.8505270744680851,
+    "places365": 0.8429074400000001
+   },
+   "sp_auroc": 0.02007581173224709
+  },
+  {
+   "run_id": "3gys6otm",
+   "run_name": "bayesian_resnet18_cifar10_3gys6otm",
+   "method": "bayesian",
+   "seed": 2,
+   "artifact": "probly/cifar10-benchmark/bayesian_resnet18_cifar10_2:v0",
+   "digest": "96f9ac7b9ad43e9f2afe21482ad6a01c",
+   "size": 178774319,
+   "file": "bayesian_resnet18_cifar10_2.pt",
+   "method_config": {
+    "name": "bayesian",
+    "label": "BNN (MFVI)",
+    "train": {
+     "samples": 1
+    },
+    "params": {
+     "prior_std": 0.5,
+     "prior_mean": 0,
+     "posterior_std": 0.05,
+     "use_base_weights": false
+    },
+    "active_learning": {
+     "num_samples": 50
+    }
+   },
+   "golden": {
+    "accuracy": 0.85999995470047,
+    "nll": 0.5191924571990967,
+    "ece": 0.06985293328762054
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.8609383199999999,
+    "mnist": 0.8015009900000001,
+    "cifar100": 0.84404455,
+    "textures": 0.8582622340425532,
+    "places365": 0.85586892
+   },
+   "sp_auroc": 0.016631033127625972
+  },
+  {
+   "run_id": "hdcwg800",
+   "run_name": "bayesian_resnet18_cifar10_hdcwg800",
+   "method": "bayesian",
+   "seed": 3,
+   "artifact": "probly/cifar10-benchmark/bayesian_resnet18_cifar10_3:v0",
+   "digest": "4e65cbb8d2c62b1030b62c33cfc255a4",
+   "size": 178774319,
+   "file": "bayesian_resnet18_cifar10_3.pt",
+   "method_config": {
+    "name": "bayesian",
+    "label": "BNN (MFVI)",
+    "train": {
+     "samples": 1
+    },
+    "params": {
+     "prior_std": 0.5,
+     "prior_mean": 0,
+     "posterior_std": 0.05,
+     "use_base_weights": false
+    },
+    "active_learning": {
+     "num_samples": 50
+    }
+   },
+   "golden": {
+    "accuracy": 0.8389999866485596,
+    "nll": 0.5155605673789978,
+    "ece": 0.058782003819942474
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.73150005,
+    "mnist": 0.7930410499999999,
+    "cifar100": 0.83178204,
+    "textures": 0.8357698404255319,
+    "places365": 0.8427995799999999
+   },
+   "sp_auroc": 0.021654055474359883
+  },
+  {
+   "run_id": "72ukrgt1",
+   "run_name": "ddu_resnet18_cifar10_72ukrgt1",
+   "method": "ddu",
+   "seed": 1,
+   "artifact": "probly/cifar10-benchmark/ddu_resnet18_cifar10_1:v0",
+   "digest": "ef9113f7f0be10bcce291e57fa2efdd1",
+   "size": 55317942,
+   "file": "ddu_resnet18_cifar10_1.pt",
+   "method_config": {
+    "name": "ddu",
+    "label": "DDU",
+    "params": {
+     "sn_coeff": 3
+    }
+   },
+   "golden": {
+    "accuracy": 0.9544999599456788,
+    "nll": 0.1768798828125,
+    "ece": 0.026041924953460693
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.94024002,
+    "mnist": 0.94877986,
+    "cifar100": 0.89971506,
+    "textures": 0.9477193085106383,
+    "places365": 0.91051739
+   },
+   "sp_auroc": 0.005127136433574165
+  },
+  {
+   "run_id": "9ohpx4ew",
+   "run_name": "ddu_resnet18_cifar10_9ohpx4ew",
+   "method": "ddu",
+   "seed": 2,
+   "artifact": "probly/cifar10-benchmark/ddu_resnet18_cifar10_2:v0",
+   "digest": "d0eede1ebf5830a64b6a3501015cb312",
+   "size": 55317942,
+   "file": "ddu_resnet18_cifar10_2.pt",
+   "method_config": {
+    "name": "ddu",
+    "label": "DDU",
+    "params": {
+     "sn_coeff": 3
+    }
+   },
+   "golden": {
+    "accuracy": 0.955299973487854,
+    "nll": 0.18359375,
+    "ece": 0.025824973359704018
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.94461057,
+    "mnist": 0.9365115,
+    "cifar100": 0.8996430199999998,
+    "textures": 0.9442219680851064,
+    "places365": 0.91196011
+   },
+   "sp_auroc": 0.005069073355981013
+  },
+  {
+   "run_id": "fb77sbia",
+   "run_name": "ddu_resnet18_cifar10_fb77sbia",
+   "method": "ddu",
+   "seed": 3,
+   "artifact": "probly/cifar10-benchmark/ddu_resnet18_cifar10_3:v0",
+   "digest": "6cb32b429c4d18606dd84dabeb903a67",
+   "size": 55317942,
+   "file": "ddu_resnet18_cifar10_3.pt",
+   "method_config": {
+    "name": "ddu",
+    "label": "DDU",
+    "params": {
+     "sn_coeff": 3
+    }
+   },
+   "golden": {
+    "accuracy": 0.952399969100952,
+    "nll": 0.1920166015625,
+    "ece": 0.028119713068008423
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.95302934,
+    "mnist": 0.93230955,
+    "cifar100": 0.89745901,
+    "textures": 0.9389591489361702,
+    "places365": 0.91133384
+   },
+   "sp_auroc": 0.005399746539328858
+  },
+  {
+   "run_id": "puje9171",
+   "run_name": "dropconnect_resnet18_cifar10_puje9171",
+   "method": "dropconnect",
+   "seed": 1,
+   "artifact": "probly/cifar10-benchmark/dropconnect_resnet18_cifar10_1:v0",
+   "digest": "a5864ee1289a09f0bfffffd9cc28e90d",
+   "size": 44779275,
+   "file": "dropconnect_resnet18_cifar10_1.pt",
+   "method_config": {
+    "name": "dropconnect",
+    "label": "DropConnect",
+    "train": {
+     "samples": 1
+    },
+    "params": {
+     "p": 0.5
+    },
+    "ood_detection": {
+     "num_samples": 50
+    },
+    "active_learning": {
+     "num_samples": 50
+    },
+    "selective_prediction": {
+     "num_samples": 50
+    }
+   },
+   "golden": {
+    "accuracy": 0.9316999912261964,
+    "nll": 0.2890894412994385,
+    "ece": 0.03895615041255951
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.86523916,
+    "mnist": 0.93281501,
+    "cifar100": 0.83117611,
+    "textures": 0.8513710638297871,
+    "places365": 0.8541922100000001
+   },
+   "sp_auroc": 0.00964517084022814
+  },
+  {
+   "run_id": "p26okxpx",
+   "run_name": "dropconnect_resnet18_cifar10_p26okxpx",
+   "method": "dropconnect",
+   "seed": 2,
+   "artifact": "probly/cifar10-benchmark/dropconnect_resnet18_cifar10_2:v0",
+   "digest": "91d4bbc54393514a688a863e40e0b119",
+   "size": 44779275,
+   "file": "dropconnect_resnet18_cifar10_2.pt",
+   "method_config": {
+    "name": "dropconnect",
+    "label": "DropConnect",
+    "train": {
+     "samples": 1
+    },
+    "params": {
+     "p": 0.5
+    },
+    "ood_detection": {
+     "num_samples": 50
+    },
+    "active_learning": {
+     "num_samples": 50
+    },
+    "selective_prediction": {
+     "num_samples": 50
+    }
+   },
+   "golden": {
+    "accuracy": 0.929699957370758,
+    "nll": 0.2838037610054016,
+    "ece": 0.03761927783489227
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.86000214,
+    "mnist": 0.92789098,
+    "cifar100": 0.82923945,
+    "textures": 0.8468497872340426,
+    "places365": 0.85440845
+   },
+   "sp_auroc": 0.009774863043959674
+  },
+  {
+   "run_id": "f7bm4qs5",
+   "run_name": "dropconnect_resnet18_cifar10_f7bm4qs5",
+   "method": "dropconnect",
+   "seed": 3,
+   "artifact": "probly/cifar10-benchmark/dropconnect_resnet18_cifar10_3:v0",
+   "digest": "f62996d2f43017fc0c30963694b993c6",
+   "size": 44779275,
+   "file": "dropconnect_resnet18_cifar10_3.pt",
+   "method_config": {
+    "name": "dropconnect",
+    "label": "DropConnect",
+    "train": {
+     "samples": 1
+    },
+    "params": {
+     "p": 0.5
+    },
+    "ood_detection": {
+     "num_samples": 50
+    },
+    "active_learning": {
+     "num_samples": 50
+    },
+    "selective_prediction": {
+     "num_samples": 50
+    }
+   },
+   "golden": {
+    "accuracy": 0.934499979019165,
+    "nll": 0.2823520004749298,
+    "ece": 0.03900507092475891
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.87010683,
+    "mnist": 0.93168539,
+    "cifar100": 0.8341313100000001,
+    "textures": 0.8354617021276597,
+    "places365": 0.8647257600000001
+   },
+   "sp_auroc": 0.008196499747410565
+  },
+  {
+   "run_id": "ut4wmrxe",
+   "run_name": "dropout_resnet18_cifar10_ut4wmrxe",
+   "method": "dropout",
+   "seed": 1,
+   "artifact": "probly/cifar10-benchmark/dropout_resnet18_cifar10_1:v0",
+   "digest": "9dd2d15874a5e80478cc5a305d93d849",
+   "size": 44778827,
+   "file": "dropout_resnet18_cifar10_1.pt",
+   "method_config": {
+    "name": "dropout",
+    "label": "Dropout",
+    "train": {
+     "samples": 1
+    },
+    "params": {
+     "p": 0.5
+    },
+    "ood_detection": {
+     "num_samples": 50
+    },
+    "active_learning": {
+     "num_samples": 50
+    },
+    "selective_prediction": {
+     "num_samples": 50
+    }
+   },
+   "golden": {
+    "accuracy": 0.933299958705902,
+    "nll": 0.2851252853870392,
+    "ece": 0.03613276779651642
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.90077303,
+    "mnist": 0.94814863,
+    "cifar100": 0.83834878,
+    "textures": 0.8616343085106384,
+    "places365": 0.87053455
+   },
+   "sp_auroc": 0.00938546319458925
+  },
+  {
+   "run_id": "ncqd32wn",
+   "run_name": "dropout_resnet18_cifar10_ncqd32wn",
+   "method": "dropout",
+   "seed": 2,
+   "artifact": "probly/cifar10-benchmark/dropout_resnet18_cifar10_2:v0",
+   "digest": "6a1dd87661fd48fa5523511df4e71cf1",
+   "size": 44778827,
+   "file": "dropout_resnet18_cifar10_2.pt",
+   "method_config": {
+    "name": "dropout",
+    "label": "Dropout",
+    "train": {
+     "samples": 1
+    },
+    "params": {
+     "p": 0.5
+    },
+    "ood_detection": {
+     "num_samples": 50
+    },
+    "active_learning": {
+     "num_samples": 50
+    },
+    "selective_prediction": {
+     "num_samples": 50
+    }
+   },
+   "golden": {
+    "accuracy": 0.9328999519348145,
+    "nll": 0.2901827394962311,
+    "ece": 0.0381808802485466
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.90786062,
+    "mnist": 0.94794393,
+    "cifar100": 0.8407439,
+    "textures": 0.8720296276595745,
+    "places365": 0.87270554
+   },
+   "sp_auroc": 0.00941281399954115
+  },
+  {
+   "run_id": "i9uquvk3",
+   "run_name": "dropout_resnet18_cifar10_i9uquvk3",
+   "method": "dropout",
+   "seed": 3,
+   "artifact": "probly/cifar10-benchmark/dropout_resnet18_cifar10_3:v0",
+   "digest": "ffbdcc9a97c73a905ec9ed68fe88906f",
+   "size": 44778827,
+   "file": "dropout_resnet18_cifar10_3.pt",
+   "method_config": {
+    "name": "dropout",
+    "label": "Dropout",
+    "train": {
+     "samples": 1
+    },
+    "params": {
+     "p": 0.5
+    },
+    "ood_detection": {
+     "num_samples": 50
+    },
+    "active_learning": {
+     "num_samples": 50
+    },
+    "selective_prediction": {
+     "num_samples": 50
+    }
+   },
+   "golden": {
+    "accuracy": 0.9254999756813048,
+    "nll": 0.31781747937202454,
+    "ece": 0.04297066479921341
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.88645035,
+    "mnist": 0.94120421,
+    "cifar100": 0.83695977,
+    "textures": 0.8648109042553191,
+    "places365": 0.8612158400000001
+   },
+   "sp_auroc": 0.012256810805392348
+  },
+  {
+   "run_id": "d9gv6f84",
+   "run_name": "ensemble_resnet18_cifar10_d9gv6f84",
+   "method": "ensemble",
+   "seed": 1,
+   "artifact": "probly/cifar10-benchmark/ensemble_resnet18_cifar10_1:v0",
+   "digest": "f8933290694006a09f6507b5efa7ec34",
+   "size": 447775131,
+   "file": "ensemble_resnet18_cifar10_1.pt",
+   "method_config": {
+    "name": "ensemble",
+    "label": "Deep Ensemble",
+    "params": {
+     "num_members": 10,
+     "reset_params": true
+    }
+   },
+   "golden": {
+    "accuracy": 0.9619999527931212,
+    "nll": 0.12466359883546828,
+    "ece": 0.005469178315252066
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.94353201,
+    "mnist": 0.94360632,
+    "cifar100": 0.90242362,
+    "textures": 0.9318109042553192,
+    "places365": 0.8950754599999999
+   },
+   "sp_auroc": 0.0032122267035845824
+  },
+  {
+   "run_id": "xfko4i24",
+   "run_name": "ensemble_resnet18_cifar10_xfko4i24",
+   "method": "ensemble",
+   "seed": 2,
+   "artifact": "probly/cifar10-benchmark/ensemble_resnet18_cifar10_2:v0",
+   "digest": "a00a605d5b4e436c1be28e35434672e5",
+   "size": 447775131,
+   "file": "ensemble_resnet18_cifar10_2.pt",
+   "method_config": {
+    "name": "ensemble",
+    "label": "Deep Ensemble",
+    "params": {
+     "num_members": 10,
+     "reset_params": true
+    }
+   },
+   "golden": {
+    "accuracy": 0.9631999731063844,
+    "nll": 0.122794508934021,
+    "ece": 0.009335454553365707
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.95237371,
+    "mnist": 0.94000293,
+    "cifar100": 0.90131977,
+    "textures": 0.9306584042553192,
+    "places365": 0.8990497000000001
+   },
+   "sp_auroc": 0.002887522637064992
+  },
+  {
+   "run_id": "5k38cpzp",
+   "run_name": "ensemble_resnet18_cifar10_5k38cpzp",
+   "method": "ensemble",
+   "seed": 3,
+   "artifact": "probly/cifar10-benchmark/ensemble_resnet18_cifar10_3:v0",
+   "digest": "39cd1c309a981ad9fa35d7ec0e6b000d",
+   "size": 447775131,
+   "file": "ensemble_resnet18_cifar10_3.pt",
+   "method_config": {
+    "name": "ensemble",
+    "label": "Deep Ensemble",
+    "params": {
+     "num_members": 10,
+     "reset_params": true
+    }
+   },
+   "golden": {
+    "accuracy": 0.961899995803833,
+    "nll": 0.12185806035995483,
+    "ece": 0.006988460663706064
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.9474576,
+    "mnist": 0.9342485599999998,
+    "cifar100": 0.9015373,
+    "textures": 0.9279376063829788,
+    "places365": 0.8996785999999999
+   },
+   "sp_auroc": 0.002877027977392252
+  },
+  {
+   "run_id": "s40tu35o",
+   "run_name": "evidential_classification_resnet18_cifar10_s40tu35o",
+   "method": "evidential_classification",
+   "seed": 1,
+   "artifact": "probly/cifar10-benchmark/evidential_classification_resnet18_cifar10_1:v1",
+   "digest": "436aaf1455e18d4d8fb152ce221371ef",
+   "size": 44781451,
+   "file": "evidential_classification_resnet18_cifar10_1.pt",
+   "method_config": {
+    "name": "evidential_classification",
+    "label": "Evidential",
+    "train": {
+     "loss": "mse",
+     "kl_weight": 1,
+     "annealing_epochs": 100
+    }
+   },
+   "golden": {
+    "accuracy": 0.913599967956543,
+    "nll": 0.44339755177497864,
+    "ece": 0.10671119391918182
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.93361153,
+    "mnist": 0.9250205,
+    "cifar100": 0.8676444399999999,
+    "textures": 0.8989376063829787,
+    "places365": 0.8643026
+   },
+   "sp_auroc": 0.011334261073488335
+  },
+  {
+   "run_id": "z98f8z6i",
+   "run_name": "evidential_classification_resnet18_cifar10_z98f8z6i",
+   "method": "evidential_classification",
+   "seed": 2,
+   "artifact": "probly/cifar10-benchmark/evidential_classification_resnet18_cifar10_2:v1",
+   "digest": "7501b6f589209e88242ffdbed7131e2d",
+   "size": 44781451,
+   "file": "evidential_classification_resnet18_cifar10_2.pt",
+   "method_config": {
+    "name": "evidential_classification",
+    "label": "Evidential",
+    "train": {
+     "loss": "mse",
+     "kl_weight": 1,
+     "annealing_epochs": 100
+    }
+   },
+   "golden": {
+    "accuracy": 0.8831999897956848,
+    "nll": 0.6185182332992554,
+    "ece": 0.1597457379102707
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.9088897,
+    "mnist": 0.8446754,
+    "cifar100": 0.8511298500000001,
+    "textures": 0.8464162765957446,
+    "places365": 0.8381931
+   },
+   "sp_auroc": 0.017914839662284975
+  },
+  {
+   "run_id": "2vhvrvyb",
+   "run_name": "evidential_classification_resnet18_cifar10_2vhvrvyb",
+   "method": "evidential_classification",
+   "seed": 3,
+   "artifact": "probly/cifar10-benchmark/evidential_classification_resnet18_cifar10_3:v1",
+   "digest": "2e3a303937cf74475c31b4bf4b2d8939",
+   "size": 44781451,
+   "file": "evidential_classification_resnet18_cifar10_3.pt",
+   "method_config": {
+    "name": "evidential_classification",
+    "label": "Evidential",
+    "train": {
+     "loss": "mse",
+     "kl_weight": 1,
+     "annealing_epochs": 100
+    }
+   },
+   "golden": {
+    "accuracy": 0.9193999767303468,
+    "nll": 0.409512996673584,
+    "ece": 0.08796475827693939
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.95303106,
+    "mnist": 0.9024208,
+    "cifar100": 0.86546477,
+    "textures": 0.9044579787234044,
+    "places365": 0.85924969
+   },
+   "sp_auroc": 0.01066812199605678
+  },
+  {
+   "run_id": "hodwerwt",
+   "run_name": "het_net_resnet18_cifar10_hodwerwt",
+   "method": "het_net",
+   "seed": 1,
+   "artifact": "probly/cifar10-benchmark/het_net_resnet18_cifar10_1:v0",
+   "digest": "c2017d30007c952541469515860df120",
+   "size": 45108431,
+   "file": "het_net_resnet18_cifar10_1.pt",
+   "method_config": {
+    "name": "het_net",
+    "label": "HetNet",
+    "train": {
+     "samples": 100
+    },
+    "params": {
+     "num_factors": 15,
+     "temperature": 0.9,
+     "is_parameter_efficient": false
+    },
+    "ood_detection": {
+     "num_samples": 100
+    },
+    "selective_prediction": {
+     "num_samples": 100
+    }
+   },
+   "golden": {
+    "accuracy": 0.9497999548912048,
+    "nll": 0.22230131924152377,
+    "ece": 0.0341193825006485
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.93931165,
+    "mnist": 0.94203543,
+    "cifar100": 0.8678058,
+    "textures": 0.8769485638297871,
+    "places365": 0.87138351
+   },
+   "sp_auroc": 0.0064187110156411565
+  },
+  {
+   "run_id": "j29xfl9x",
+   "run_name": "het_net_resnet18_cifar10_j29xfl9x",
+   "method": "het_net",
+   "seed": 2,
+   "artifact": "probly/cifar10-benchmark/het_net_resnet18_cifar10_2:v0",
+   "digest": "64247ead461d1580f3fd0934e97f6d0d",
+   "size": 45108431,
+   "file": "het_net_resnet18_cifar10_2.pt",
+   "method_config": {
+    "name": "het_net",
+    "label": "HetNet",
+    "train": {
+     "samples": 100
+    },
+    "params": {
+     "num_factors": 15,
+     "temperature": 0.9,
+     "is_parameter_efficient": false
+    },
+    "ood_detection": {
+     "num_samples": 100
+    },
+    "selective_prediction": {
+     "num_samples": 100
+    }
+   },
+   "golden": {
+    "accuracy": 0.9497999548912048,
+    "nll": 0.2218288630247116,
+    "ece": 0.034478385001420975
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.93510935,
+    "mnist": 0.91772966,
+    "cifar100": 0.87261995,
+    "textures": 0.8944706914893616,
+    "places365": 0.8862094600000001
+   },
+   "sp_auroc": 0.0062401365646085494
+  },
+  {
+   "run_id": "qfgb6nvv",
+   "run_name": "het_net_resnet18_cifar10_qfgb6nvv",
+   "method": "het_net",
+   "seed": 3,
+   "artifact": "probly/cifar10-benchmark/het_net_resnet18_cifar10_3:v0",
+   "digest": "bfbf11c06d6c8dfa82bb5c8574c5c757",
+   "size": 45108431,
+   "file": "het_net_resnet18_cifar10_3.pt",
+   "method_config": {
+    "name": "het_net",
+    "label": "HetNet",
+    "train": {
+     "samples": 100
+    },
+    "params": {
+     "num_factors": 15,
+     "temperature": 0.9,
+     "is_parameter_efficient": false
+    },
+    "ood_detection": {
+     "num_samples": 100
+    },
+    "selective_prediction": {
+     "num_samples": 100
+    }
+   },
+   "golden": {
+    "accuracy": 0.9512999653816224,
+    "nll": 0.2143370658159256,
+    "ece": 0.03255963325500488
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.94128,
+    "mnist": 0.94422005,
+    "cifar100": 0.8673848,
+    "textures": 0.9065530319148936,
+    "places365": 0.86797084
+   },
+   "sp_auroc": 0.005431811046844264
+  },
+  {
+   "run_id": "ifgyyvnn",
+   "run_name": "natural_posterior_network_resnet18_cifar10_ifgyyvnn",
+   "method": "natural_posterior_network",
+   "seed": 1,
+   "artifact": "probly/cifar10-benchmark/natural_posterior_network_resnet18_cifar10_1:v0",
+   "digest": "000551f1adc4f3a9875e19d0be4894c3",
+   "size": 44807915,
+   "file": "natural_posterior_network_resnet18_cifar10_1.pt",
+   "method_config": {
+    "name": "natural_posterior_network",
+    "label": "NatPN",
+    "train": {
+     "entropy_weight": 1e-05
+    },
+    "params": {
+     "num_flows": 8,
+     "latent_dim": 16,
+     "alpha_prior": 1,
+     "certainty_budget": "normal"
+    }
+   },
+   "golden": {
+    "accuracy": 0.948699951171875,
+    "nll": 0.23153842985630035,
+    "ece": 0.025890858843922615
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.18980591,
+    "mnist": 0.19877760999999997,
+    "cifar100": 0.25264522,
+    "textures": 0.218448392937981,
+    "places365": 0.22725016
+   },
+   "sp_auroc": 0.11381789509630162
+  },
+  {
+   "run_id": "2wgb0u38",
+   "run_name": "natural_posterior_network_resnet18_cifar10_2wgb0u38",
+   "method": "natural_posterior_network",
+   "seed": 1,
+   "artifact": "probly/cifar10-benchmark/natural_posterior_network_resnet18_cifar10_1:v1",
+   "digest": "c02deb1bec8ca3af12795774359efee7",
+   "size": 44807915,
+   "file": "natural_posterior_network_resnet18_cifar10_1.pt",
+   "method_config": {
+    "name": "natural_posterior_network",
+    "label": "NatPN",
+    "train": {
+     "entropy_weight": 1e-05
+    },
+    "params": {
+     "num_flows": 8,
+     "latent_dim": 16,
+     "alpha_prior": 1,
+     "certainty_budget": "normal"
+    }
+   },
+   "golden": {
+    "accuracy": 0.95059996843338,
+    "nll": 0.2231272459030151,
+    "ece": 0.024374090135097504
+   },
+   "golden_ood_auroc": {
+    "places365": 0.20781595
+   },
+   "sp_auroc": null
+  },
+  {
+   "run_id": "rj8obmzm",
+   "run_name": "natural_posterior_network_resnet18_cifar10_rj8obmzm",
+   "method": "natural_posterior_network",
+   "seed": 2,
+   "artifact": "probly/cifar10-benchmark/natural_posterior_network_resnet18_cifar10_2:v0",
+   "digest": "33b9cdecb9df723b773594849c91d28a",
+   "size": 44807915,
+   "file": "natural_posterior_network_resnet18_cifar10_2.pt",
+   "method_config": {
+    "name": "natural_posterior_network",
+    "label": "NatPN",
+    "train": {
+     "entropy_weight": 1e-05
+    },
+    "params": {
+     "num_flows": 8,
+     "latent_dim": 16,
+     "alpha_prior": 1,
+     "certainty_budget": "normal"
+    }
+   },
+   "golden": {
+    "accuracy": 0.9484999775886536,
+    "nll": 0.22185927629470825,
+    "ece": 0.0246744304895401
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.21150077,
+    "mnist": 0.20470663,
+    "cifar100": 0.26990938,
+    "textures": 0.2572003734721593,
+    "places365": 0.24186417
+   },
+   "sp_auroc": 0.11019424704339112
+  },
+  {
+   "run_id": "nlrxb0ak",
+   "run_name": "natural_posterior_network_resnet18_cifar10_nlrxb0ak",
+   "method": "natural_posterior_network",
+   "seed": 2,
+   "artifact": "probly/cifar10-benchmark/natural_posterior_network_resnet18_cifar10_2:v1",
+   "digest": "85594f11fc2ac152b6cdbdc4b53a0c61",
+   "size": 44807915,
+   "file": "natural_posterior_network_resnet18_cifar10_2.pt",
+   "method_config": {
+    "name": "natural_posterior_network",
+    "label": "NatPN",
+    "train": {
+     "entropy_weight": 1e-05
+    },
+    "params": {
+     "num_flows": 8,
+     "latent_dim": 16,
+     "alpha_prior": 1,
+     "certainty_budget": "normal"
+    }
+   },
+   "golden": {
+    "accuracy": 0.9493999481201172,
+    "nll": 0.22313405573368073,
+    "ece": 0.02406061813235283
+   },
+   "golden_ood_auroc": {
+    "places365": 0.21560919
+   },
+   "sp_auroc": null
+  },
+  {
+   "run_id": "x7z7jymj",
+   "run_name": "natural_posterior_network_resnet18_cifar10_x7z7jymj",
+   "method": "natural_posterior_network",
+   "seed": 3,
+   "artifact": "probly/cifar10-benchmark/natural_posterior_network_resnet18_cifar10_3:v0",
+   "digest": "4cedd53e47c436cb7383f3599b1b168b",
+   "size": 44807915,
+   "file": "natural_posterior_network_resnet18_cifar10_3.pt",
+   "method_config": {
+    "name": "natural_posterior_network",
+    "label": "NatPN",
+    "train": {
+     "entropy_weight": 1e-05
+    },
+    "params": {
+     "num_flows": 8,
+     "latent_dim": 16,
+     "alpha_prior": 1,
+     "certainty_budget": "normal"
+    }
+   },
+   "golden": {
+    "accuracy": 0.9484999775886536,
+    "nll": 0.2335849553346634,
+    "ece": 0.025899233296513557
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.25572564999999997,
+    "mnist": 0.22628277,
+    "cifar100": 0.24499896,
+    "textures": 0.19212369850611136,
+    "places365": 0.20515077
+   },
+   "sp_auroc": 0.11192947970771576
+  },
+  {
+   "run_id": "cgq4fzt9",
+   "run_name": "natural_posterior_network_resnet18_cifar10_cgq4fzt9",
+   "method": "natural_posterior_network",
+   "seed": 3,
+   "artifact": "probly/cifar10-benchmark/natural_posterior_network_resnet18_cifar10_3:v1",
+   "digest": "125b4711dedf0ba5231711e0df6664a2",
+   "size": 44807915,
+   "file": "natural_posterior_network_resnet18_cifar10_3.pt",
+   "method_config": {
+    "name": "natural_posterior_network",
+    "label": "NatPN",
+    "train": {
+     "entropy_weight": 1e-05
+    },
+    "params": {
+     "num_flows": 8,
+     "latent_dim": 16,
+     "alpha_prior": 1,
+     "certainty_budget": "normal"
+    }
+   },
+   "golden": {
+    "accuracy": 0.9509999752044678,
+    "nll": 0.2246161103248596,
+    "ece": 0.023660771548748016
+   },
+   "golden_ood_auroc": {
+    "places365": 0.21399061
+   },
+   "sp_auroc": null
+  },
+  {
+   "run_id": "g7huqcwf",
+   "run_name": "posterior_network_resnet18_cifar10_g7huqcwf",
+   "method": "posterior_network",
+   "seed": 1,
+   "artifact": "probly/cifar10-benchmark/posterior_network_resnet18_cifar10_1:v0",
+   "digest": "58f8b499df0ea2ab7ade0b7dc8c5dc48",
+   "size": 44784019,
+   "file": "posterior_network_resnet18_cifar10_1.pt",
+   "method_config": {
+    "name": "posterior_network",
+    "label": "PostNet",
+    "train": {
+     "entropy_weight": 1e-05
+    },
+    "params": {
+     "num_flows": 6,
+     "latent_dim": 6
+    }
+   },
+   "golden": {
+    "accuracy": 0.9314000010490416,
+    "nll": 0.28972384333610535,
+    "ece": 0.03897848352789879
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.89794246,
+    "mnist": 0.8619111500000001,
+    "cifar100": 0.8391678,
+    "textures": 0.8816785106382978,
+    "places365": 0.86957577
+   },
+   "sp_auroc": 0.011296090941255466
+  },
+  {
+   "run_id": "git5sppz",
+   "run_name": "posterior_network_resnet18_cifar10_git5sppz",
+   "method": "posterior_network",
+   "seed": 2,
+   "artifact": "probly/cifar10-benchmark/posterior_network_resnet18_cifar10_2:v0",
+   "digest": "5f264e348f6cb9ea7ae74a666d9855ca",
+   "size": 44784019,
+   "file": "posterior_network_resnet18_cifar10_2.pt",
+   "method_config": {
+    "name": "posterior_network",
+    "label": "PostNet",
+    "train": {
+     "entropy_weight": 1e-05
+    },
+    "params": {
+     "num_flows": 6,
+     "latent_dim": 6
+    }
+   },
+   "golden": {
+    "accuracy": 0.9520999789237976,
+    "nll": 0.4010839760303498,
+    "ece": 0.03914835676550865
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.91308937,
+    "mnist": 0.9094356,
+    "cifar100": 0.8346065,
+    "textures": 0.8826034574468085,
+    "places365": 0.8741139
+   },
+   "sp_auroc": 0.00982657511925262
+  },
+  {
+   "run_id": "6oz5chln",
+   "run_name": "posterior_network_resnet18_cifar10_6oz5chln",
+   "method": "posterior_network",
+   "seed": 3,
+   "artifact": "probly/cifar10-benchmark/posterior_network_resnet18_cifar10_3:v0",
+   "digest": "f8f91c1ed01e1127f1e229498e2ce747",
+   "size": 44784019,
+   "file": "posterior_network_resnet18_cifar10_3.pt",
+   "method_config": {
+    "name": "posterior_network",
+    "label": "PostNet",
+    "train": {
+     "entropy_weight": 1e-05
+    },
+    "params": {
+     "num_flows": 6,
+     "latent_dim": 6
+    }
+   },
+   "golden": {
+    "accuracy": 0.9271000027656556,
+    "nll": 0.290156751871109,
+    "ece": 0.03515337407588959
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.90678792,
+    "mnist": 0.8936165500000001,
+    "cifar100": 0.8386295800000001,
+    "textures": 0.8785887765957447,
+    "places365": 0.8777543
+   },
+   "sp_auroc": 0.011703628985140418
+  },
+  {
+   "run_id": "6uv1tco3",
+   "run_name": "sngp_resnet18_cifar10_6uv1tco3",
+   "method": "sngp",
+   "seed": 1,
+   "artifact": "probly/cifar10-benchmark/sngp_resnet18_cifar10_1:v0",
+   "digest": "775b56e9495acfc06755ec9ab0a6de1a",
+   "size": 55451251,
+   "file": "sngp_resnet18_cifar10_1.pt",
+   "method_config": {
+    "name": "sngp",
+    "label": "SNGP",
+    "params": {
+     "ridge_penalty": 1,
+     "norm_multiplier": 6,
+     "num_random_features": 1024,
+     "random_feature_init_std": 1
+    },
+    "ood_detection": {
+     "num_samples": 10
+    },
+    "active_learning": {
+     "num_samples": 10
+    },
+    "selective_prediction": {
+     "num_samples": 10
+    }
+   },
+   "golden": {
+    "accuracy": 0.9477999806404114,
+    "nll": 0.23358185589313507,
+    "ece": 0.013476740568876266
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.87486865,
+    "mnist": 0.86613103,
+    "cifar100": 0.8209984699999999,
+    "textures": 0.8432931382978722,
+    "places365": 0.84587987
+   },
+   "sp_auroc": 0.008404736449339277
+  },
+  {
+   "run_id": "p8v06m55",
+   "run_name": "sngp_resnet18_cifar10_p8v06m55",
+   "method": "sngp",
+   "seed": 2,
+   "artifact": "probly/cifar10-benchmark/sngp_resnet18_cifar10_2:v0",
+   "digest": "06f2bf6699b1cb8d6c8ea167c7a254da",
+   "size": 55451251,
+   "file": "sngp_resnet18_cifar10_2.pt",
+   "method_config": {
+    "name": "sngp",
+    "label": "SNGP",
+    "params": {
+     "ridge_penalty": 1,
+     "norm_multiplier": 6,
+     "num_random_features": 1024,
+     "random_feature_init_std": 1
+    },
+    "ood_detection": {
+     "num_samples": 10
+    },
+    "active_learning": {
+     "num_samples": 10
+    },
+    "selective_prediction": {
+     "num_samples": 10
+    }
+   },
+   "golden": {
+    "accuracy": 0.9484999775886536,
+    "nll": 0.2314186841249466,
+    "ece": 0.01226901449263096
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.8609718099999999,
+    "mnist": 0.8653560299999999,
+    "cifar100": 0.8163096000000001,
+    "textures": 0.8447023936170215,
+    "places365": 0.8470443
+   },
+   "sp_auroc": 0.01018647734663993
+  },
+  {
+   "run_id": "62zvem1k",
+   "run_name": "sngp_resnet18_cifar10_62zvem1k",
+   "method": "sngp",
+   "seed": 3,
+   "artifact": "probly/cifar10-benchmark/sngp_resnet18_cifar10_3:v0",
+   "digest": "5ae56671c1a0e7dd1231d0097de6029a",
+   "size": 55451251,
+   "file": "sngp_resnet18_cifar10_3.pt",
+   "method_config": {
+    "name": "sngp",
+    "label": "SNGP",
+    "params": {
+     "ridge_penalty": 1,
+     "norm_multiplier": 6,
+     "num_random_features": 1024,
+     "random_feature_init_std": 1
+    },
+    "ood_detection": {
+     "num_samples": 10
+    },
+    "active_learning": {
+     "num_samples": 10
+    },
+    "selective_prediction": {
+     "num_samples": 10
+    }
+   },
+   "golden": {
+    "accuracy": 0.9479999542236328,
+    "nll": 0.231277734041214,
+    "ece": 0.012431876733899117
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.8259920300000001,
+    "mnist": 0.89593703,
+    "cifar100": 0.81776496,
+    "textures": 0.8338845744680852,
+    "places365": 0.84809954
+   },
+   "sp_auroc": 0.008651812562303565
+  },
+  {
+   "run_id": "56a0dgxt",
+   "run_name": "subensemble_resnet18_cifar10_56a0dgxt",
+   "method": "subensemble",
+   "seed": 1,
+   "artifact": "probly/cifar10-benchmark/subensemble_resnet18_cifar10_1:v1",
+   "digest": "555a3b063a6178ecad46fd4b6b020b97",
+   "size": 45133061,
+   "file": "subensemble_resnet18_cifar10_1.pt",
+   "method_config": {
+    "name": "subensemble",
+    "label": "SubEnsemble",
+    "params": {
+     "head": "linear",
+     "num_heads": 10,
+     "reset_params": true
+    }
+   },
+   "golden": {
+    "accuracy": 0.9501999616622924,
+    "nll": 0.20546987652778623,
+    "ece": 0.030924297869205475
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.7151556700000001,
+    "mnist": 0.68633209,
+    "cifar100": 0.6773910999999999,
+    "textures": 0.6696509574468086,
+    "places365": 0.6660705200000001
+   },
+   "sp_auroc": 0.005773069530855079
+  },
+  {
+   "run_id": "d41jhqsx",
+   "run_name": "subensemble_resnet18_cifar10_d41jhqsx",
+   "method": "subensemble",
+   "seed": 2,
+   "artifact": "probly/cifar10-benchmark/subensemble_resnet18_cifar10_2:v1",
+   "digest": "7bf2139d2ee441ba446313c4216cf46d",
+   "size": 45133061,
+   "file": "subensemble_resnet18_cifar10_2.pt",
+   "method_config": {
+    "name": "subensemble",
+    "label": "SubEnsemble",
+    "params": {
+     "head": "linear",
+     "num_heads": 10,
+     "reset_params": true
+    }
+   },
+   "golden": {
+    "accuracy": 0.953499972820282,
+    "nll": 0.19718551635742188,
+    "ece": 0.028688417747616768
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.7014892299999999,
+    "mnist": 0.7086414,
+    "cifar100": 0.6950008,
+    "textures": 0.7151839361702127,
+    "places365": 0.6987522099999999
+   },
+   "sp_auroc": 0.005169924181843791
+  },
+  {
+   "run_id": "gk6mflye",
+   "run_name": "subensemble_resnet18_cifar10_gk6mflye",
+   "method": "subensemble",
+   "seed": 3,
+   "artifact": "probly/cifar10-benchmark/subensemble_resnet18_cifar10_3:v1",
+   "digest": "97ce97f288e0b7f5fc04577981b13c3a",
+   "size": 45133061,
+   "file": "subensemble_resnet18_cifar10_3.pt",
+   "method_config": {
+    "name": "subensemble",
+    "label": "SubEnsemble",
+    "params": {
+     "head": "linear",
+     "num_heads": 10,
+     "reset_params": true
+    }
+   },
+   "golden": {
+    "accuracy": 0.9529999494552612,
+    "nll": 0.2063114196062088,
+    "ece": 0.02983199432492256
+   },
+   "golden_ood_auroc": {
+    "svhn": 0.7111064000000002,
+    "mnist": 0.6936287600000002,
+    "cifar100": 0.6928057000000001,
+    "textures": 0.7014660638297874,
+    "places365": 0.6950824800000001
+   },
+   "sp_auroc": 0.0059511564734760665
+  }
+ ]
+}

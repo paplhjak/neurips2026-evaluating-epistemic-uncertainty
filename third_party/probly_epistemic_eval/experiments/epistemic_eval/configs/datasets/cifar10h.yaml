@@ -1,0 +1,45 @@
+# CIFAR-10H dataset config.
+#
+# Evaluation set: the CIFAR-10 test split (10k images) with the
+# annotator distributions p* of Peterson et al. (2019), built from
+# cifar-10h-master/data/cifar10h-counts.npy. Evaluated under the log
+# loss (cross_entropy) and the 0/1 loss (zero_one), both computed from
+# the per-class probability vector.
+#
+# The base classifier is trained from scratch on the CIFAR-10 training
+# images with one label per image (``training`` block; 10% of the
+# images are held out for selecting the epoch with the lowest
+# validation loss).
+
+name: cifar10h
+loader:
+  module: probly.datasets.torch
+  class: CIFAR10H
+loader_kwargs:
+  root: data/cifar10h
+  download: false
+supported_losses: [cross_entropy, zero_one]
+extraction_mode: full_network
+classifier:
+  architecture: probly_benchmark.resnet.ResNet18
+  pretrained_classifier_path: null      # null = train from scratch
+  num_classes: 10
+training:
+  optimizer: sgd
+  lr: 0.1
+  momentum: 0.9
+  weight_decay: 5.0e-4
+  nesterov: false
+  batch_size: 128
+  epochs: 200
+  schedule: cosine
+  augmentation:
+    random_crop: {size: 32, padding: 4}
+    horizontal_flip: true
+  normalization:
+    mean: [0.4914, 0.4822, 0.4465]
+    std:  [0.2023, 0.1994, 0.2010]
+metadata:
+  num_classes: 10
+  num_test_samples: 10000
+  notes: "CIFAR-10 test split with human soft labels from cifar-10h-master/data/cifar10h-counts.npy."

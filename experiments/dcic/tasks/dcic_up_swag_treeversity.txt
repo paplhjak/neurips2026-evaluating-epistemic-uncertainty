@@ -1,0 +1,12 @@
+swag treeversity_1 1 majority --swag-lr 1e-2 --swag-collect-from 1
+swag treeversity_1 1 soft --swag-lr 1e-2 --swag-collect-from 1
+swag treeversity_1 2 majority --swag-lr 1e-2 --swag-collect-from 1
+swag treeversity_1 2 soft --swag-lr 1e-2 --swag-collect-from 1
+swag treeversity_1 3 majority --swag-lr 1e-2 --swag-collect-from 1
+swag treeversity_1 3 soft --swag-lr 1e-2 --swag-collect-from 1
+swag treeversity_6 1 majority --swag-lr 1e-2 --swag-collect-from 1
+swag treeversity_6 1 soft --swag-lr 1e-2 --swag-collect-from 1
+swag treeversity_6 2 majority --swag-lr 1e-2 --swag-collect-from 1
+swag treeversity_6 2 soft --swag-lr 1e-2 --swag-collect-from 1
+swag treeversity_6 3 majority --swag-lr 1e-2 --swag-collect-from 1
+swag treeversity_6 3 soft --swag-lr 1e-2 --swag-collect-from 1

@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eueval"
+version = "1.0.0"
+description = "Evaluating epistemic uncertainty against repeated labels: the regret task, selective prediction, the risk-regret family and its Pareto gap"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    {name = "Jakub Paplhám"},
+    {name = "Willem Waegeman"},
+    {name = "Eyke Hüllermeier"},
+    {name = "Vojtěch Franc"},
+]
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.22", "scipy>=1.10"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Repository = "https://github.com/paplhjak/neurips2026-evaluating-epistemic-uncertainty"
+
+[project.optional-dependencies]
+fast = ["numba>=0.57", "paretoset>=1.2"]
+test = ["pytest>=7"]
+
+[project.scripts]
+eueval = "eueval.evaluate:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]

@@ -1,0 +1,48 @@
+classifier:
+  architecture: probly_benchmark.resnet.ResNet18
+  num_classes: 10
+  pretrained_classifier_path: null
+ensemble_classifier_paths:
+- ${EUEVAL_WORKDIR}/classifiers/ensemble_wandb_seed3/member_0.pth
+- ${EUEVAL_WORKDIR}/classifiers/ensemble_wandb_seed3/member_1.pth
+- ${EUEVAL_WORKDIR}/classifiers/ensemble_wandb_seed3/member_2.pth
+- ${EUEVAL_WORKDIR}/classifiers/ensemble_wandb_seed3/member_3.pth
+- ${EUEVAL_WORKDIR}/classifiers/ensemble_wandb_seed3/member_4.pth
+extraction_mode: full_network
+loader:
+  class: CIFAR10H
+  module: probly.datasets.torch
+loader_kwargs:
+  download: false
+  root: data/cifar10h
+metadata:
+  notes: CIFAR-10 test split with human soft labels from cifar-10h-master/data/cifar10h-counts.npy.
+  num_classes: 10
+  num_test_samples: 10000
+name: cifar10h
+supported_losses:
+- cross_entropy
+- zero_one
+training:
+  augmentation:
+    horizontal_flip: true
+    random_crop:
+      padding: 4
+      size: 32
+  batch_size: 128
+  epochs: 200
+  lr: 0.1
+  momentum: 0.9
+  nesterov: false
+  normalization:
+    mean:
+    - 0.4914
+    - 0.4822
+    - 0.4465
+    std:
+    - 0.2023
+    - 0.1994
+    - 0.201
+  optimizer: sgd
+  schedule: cosine
+  weight_decay: 0.0005

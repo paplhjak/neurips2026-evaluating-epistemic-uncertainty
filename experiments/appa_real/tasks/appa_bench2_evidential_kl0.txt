@@ -1,0 +1,10 @@
+evidential_kl0 0
+evidential_kl0 1
+evidential_kl0 2
+evidential_kl0 3
+evidential_kl0 4
+evidential_ce_kl0 0
+evidential_ce_kl0 1
+evidential_ce_kl0 2
+evidential_ce_kl0 3
+evidential_ce_kl0 4

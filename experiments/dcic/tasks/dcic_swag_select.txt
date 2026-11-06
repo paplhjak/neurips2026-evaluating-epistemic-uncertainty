@@ -1,0 +1,6 @@
+benthic 1 3e-3
+benthic 1 1e-2
+benthic 1 3e-2
+pig 1 3e-3
+pig 1 1e-2
+pig 1 3e-2

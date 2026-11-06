@@ -1,0 +1,60 @@
+# Laplace approximation method config (linear_probe mode, APPA-REAL).
+#
+# Trains an MLP head with soft-label cross-entropy as the MAP point,
+# fits a Laplace posterior over the weights selected by
+# ``subset_of_weights`` with laplace-torch, and draws S = n_samples
+# posterior predictive samples at extraction time. The cache stores
+# log-probabilities, reordered from (S, B, K) to (N, K, S), so that the
+# ``logits_nks`` decomposition consumes them unchanged (softmax is
+# shift-invariant, so softmax(log p) == p).
+#
+# Backend: the wrapper always uses ASDL (AsdlGGN), because the default
+# curvlinops backend (curvlinops>=3) conflicts with the pinned numpy
+# 2.x. ASDL handles the small linear-probe head.
+#
+# full_network mode is not supported: laplace.fit raises
+# NotImplementedError.
+
+name: laplace
+method_module: experiments.epistemic_eval.methods.laplace
+
+# Last-layer Laplace (Daxberger et al. 2021): only the weights of the
+# final Linear layer get a Gaussian posterior; the rest of the head
+# stays at the MAP. The full Hessian of the 128 -> 101 last layer is
+# about 13k x 13k, against about 275k x 275k for the whole head.
+# Daxberger et al. (2021) report last-layer Laplace to be competitive
+# with Laplace over all weights.
+subset_of_weights: last_layer
+hessian_structure: full
+
+# Cache schema: log-probabilities packed as (N, K, S). Uses the
+# logits_nks decomposition, since softmax(log p) == p.
+output_schema: logits_nks
+
+# Number of posterior predictive samples drawn at extraction time;
+# 20, as MC-Dropout's n_samples, so that both methods use the same
+# number of samples.
+n_samples: 20
+
+# MAP head without dropout: Laplace samples weights, not activations,
+# and a dropout layer in the head would add a second source of
+# randomness at extraction time.
+head_dropout_p: 0.0
+
+# MAP head training: AdamW with a constant learning rate and soft-label
+# cross-entropy, as in MC-Dropout's head training. A dataset's
+# ``training.method_overrides`` take precedence (on APPA-REAL: 50
+# epochs, lr 1e-3, weight decay 1e-4).
+epochs: 50
+lr: 1.0e-3
+weight_decay: 5.0e-4
+
+# Prior precision tuned by maximizing the type-II marginal likelihood
+# (Daxberger et al. 2021), which is available in closed form for the
+# Gaussian posterior.
+optimize_prior_precision_method: marglik
+
+# Predictive type for `Laplace.predictive_samples`. "glm" samples from
+# the generalized-linear-model linearization of the network around the
+# MAP (the laplace-torch default).
+pred_type: glm

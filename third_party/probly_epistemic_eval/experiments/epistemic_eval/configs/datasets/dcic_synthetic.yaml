@@ -1,0 +1,56 @@
+# Synthetic dataset config (DCIC family).
+#
+# Synthetic is a controlled benchmark of single-colored-circle images
+# on black backgrounds, 6-class classification, 15 000 images at
+# 224x224 native resolution with the annotator distributions of the
+# DCIC release (Schmarje et al. 2022). The name carries the
+# ``dcic_`` prefix to keep it distinct from the synthetic test data
+# of the pipeline.
+#
+# Recipe shared by all DCIC datasets (fields explained in
+# plankton.yaml): the base classifier is an ImageNet-pretrained
+# ResNet-18 fine-tuned on the annotator distributions with AdamW and
+# early stopping on a validation split of the training folds; the
+# methods that train the network use SGD with
+# ``training.method_overrides``. The seed selects the test fold.
+
+name: dcic_synthetic
+family: dcic
+loader:
+  module: probly.datasets.torch
+  class: Synthetic
+  dcic_name: Synthetic
+loader_kwargs:
+  root: data
+supported_losses: [cross_entropy, zero_one]
+extraction_mode: full_network
+classifier:
+  architecture: torchvision.models.resnet18
+  pretrained: true
+  pretrained_classifier_path: null
+  num_classes: 6
+training:
+  optimizer: adamw
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  batch_size: 32
+  epochs: 100
+  patience: 20
+  val_fraction: 0.1
+  num_workers: 0
+  schedule: cosine
+  augmentation:
+    horizontal_flip: true
+  method_overrides:
+    epochs: 100
+    lr: 3.0e-3
+    momentum: 0.9
+    nesterov: false
+    weight_decay: 1.0e-4
+metadata:
+  num_classes: 6
+  notes: >-
+    DCIC Synthetic release (Zenodo records/7180818). Native 224x224.
+    The dataset name is prefixed (``dcic_synthetic``) to avoid
+    colliding with ``synthetic_*`` smoke fixtures elsewhere in the
+    pipeline. Test fold rotates per seed.

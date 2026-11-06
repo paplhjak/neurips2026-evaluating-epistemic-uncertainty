@@ -1,0 +1,91 @@
+# APPA-REAL dataset config of the fork-of-record (experiments/epistemic_eval/configs/datasets/appa_real.yaml at
+# 3abe49c4) with absolute loader_kwargs.root and backbone.weights_path, so that the pipeline runs from the clone with
+# data and weights outside the repository tree; experiments/install_workdir.sh expands ${EUEVAL_WORKDIR}.
+# The dataset, backbone and head entries are used by every APPA-REAL script; the training block applies to the
+# fork-of-record's own method modules (appa_pipeline.sbatch STAGE=fit), while appa_bench2.py has its own recipe.
+#
+# Apparent-age dataset (Agustsson et al. 2017): the normalized integer votes of the raters of an image are its
+# conditional distribution p*(y|x) over the integer-age support. Results are computed for the squared and the absolute
+# loss; the decomposition and the views take the scalar (A_hat, E_hat) per loss without knowing which loss produced
+# them.
+#
+# The age support is fixed to [0..100], the union of the apparent-age votes over train, valid and test. Fixing it
+# here, rather than computing it with AppaReal.compute_global_support at run time, keeps the oracle outputs identical
+# across split-specific runs without an extra pass over the CSVs.
+#
+# The images are the face crops of the release (final_files). The CSV references the original file names X.jpg;
+# ``loader_kwargs.use_face_crops: true`` rewrites them to ``X.jpg_face.jpg`` before the loader resolves images on
+# disk.
+
+name: appa_real
+loader:
+  module: probly.datasets.appa_real
+  class: AppaReal
+loader_kwargs:
+  root: ${EUEVAL_WORKDIR}/appa/data/appa-real-release
+  split: test
+  use_face_crops: true
+  # Global integer-age support: every age 0..100 inclusive appears at least once across train+valid+test. Fixed here
+  # so that the train, valid and test loaders agree on the column order of the dense vote-count tensor.
+  age_support:
+    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
+     20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37,
+     38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55,
+     56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73,
+     74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91,
+     92, 93, 94, 95, 96, 97, 98, 99, 100]
+supported_losses: [squared, absolute]
+extraction_mode: linear_probe
+backbone:
+  architecture: torchvision.models.resnet101
+  weights_path: ${EUEVAL_WORKDIR}/appa/staging/backbone/weights.pth
+  feature_dim: 2048
+  preprocessing:
+    image_size: [224, 224]
+    normalization:
+      mean: [0.485, 0.456, 0.406]
+      std:  [0.229, 0.224, 0.225]
+head:
+  architecture: probly.method.head.MlpHead
+  # Hidden width shared by the heads of the fork-of-record's methods on APPA-REAL features (mc_dropout, ensemble,
+  # evidential, ddu). 128 is a common linear-probe head size for a discriminative 2048-d feature space (SimCLR, MAE).
+  # With a 512-unit hidden layer the training loss also stays near the entropy floor of the soft targets, so capacity
+  # is not the bottleneck; ensemble diversity comes from the per-member train rotation below.
+  # The smaller head also keeps DDU's class-conditional GMM better determined: hidden(hidden+1)/2 = 8,256 covariance
+  # parameters per component, against 131k at hidden=512.
+  hidden: 128
+training:
+  optimizer: adamw
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  batch_size: 128
+  epochs: 50
+  schedule: cosine
+  # Passed to the method wrappers of the fork-of-record. In linear-probe mode the head is trained on cached backbone
+  # features. SGD with a cosine schedule (the default of the method YAMLs) underfits a head this small at lr=1e-3,
+  # because the schedule decays the learning rate to about 0 by epoch 40; ensemble and evidential therefore use AdamW
+  # through the explicit ``optimizer`` field, and mc_dropout's wrapper uses AdamW only. With these values:
+  #   * mc_dropout  -> AdamW lr=1e-3, wd=1e-4, 50 epochs (constant LR)
+  #   * ensemble    -> AdamW lr=1e-3, wd=1e-4, 50 epochs (cosine)
+  #   * evidential  -> AdamW lr=1e-3, wd=1e-4, 50 epochs (cosine)
+  # ``optimizer: adamw`` is the explicit opt-in; the default is SGD.
+  method_overrides:
+    optimizer: adamw
+    epochs: 50
+    lr: 1.0e-3
+    weight_decay: 1.0e-4
+    # Per-member train rotation: each ensemble member drops a different 1/5 of the training pool (deterministic
+    # 5-fold partition). This adds data-side diversity beyond the random initialization; with frozen features the
+    # members otherwise converge to nearly the same head. Only ensemble.fit() reads the flag; mc_dropout and
+    # evidential train one model.
+    per_member_train_rotation: true
+metadata:
+  num_classes: 101
+  notes: >-
+    Apparent age, integer-vote histogram over age_support [0..100].
+    101 classes treated as ordinal-discrete, evaluated under squared
+    AND absolute losses (both primary). Frozen ResNet-101 backbone
+    (CSFD16-pretrained, head-stripped, 170 MB at
+    experiments/epistemic_eval/assets/appa_real_backbone/weights.pth);
+    head is the only trainable component and is sized 2048 -> 256 ->
+    101.

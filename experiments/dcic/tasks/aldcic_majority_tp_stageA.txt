@@ -1,0 +1,6 @@
+turkey random 1
+plankton random 1
+turkey random 2
+plankton random 2
+turkey random 3
+plankton random 3

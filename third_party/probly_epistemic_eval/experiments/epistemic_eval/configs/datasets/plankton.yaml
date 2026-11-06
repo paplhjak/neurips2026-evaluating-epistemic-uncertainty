@@ -1,0 +1,80 @@
+# Plankton dataset config (DCIC family).
+#
+# Plankton is a 10-class classification task on plankton microscope
+# images, ~12.3k images at 96x96 native resolution, with the annotator
+# distributions of the DCIC release (Schmarje et al. 2022). All DCIC
+# datasets share the recipe of this file.
+#
+# Fields:
+#   - ``family: dcic`` selects the DCIC branches: the AdamW and
+#     early-stopping recipe in train_classifier.py and the DCIC
+#     train/test providers in fit_uncertainty.py and
+#     extract_uncertainties.py. The seed selects the test fold; the
+#     other folds form the training pool.
+#   - ``loader.dcic_name`` is the dataset name used by the DCIC
+#     release on disk (case- and spelling-sensitive; the loader
+#     ``probly.datasets.torch.Plankton`` reads
+#     ``loader_kwargs.root / "Plankton" / "annotations.json"``).
+#   - ``training`` configures the base classifier (train_classifier.py):
+#     AdamW with a cosine schedule, early stopping with ``patience``
+#     on a ``val_fraction`` split of the training pool.
+#   - ``training.method_overrides`` sets the hyperparameters of the
+#     methods that train the network (ensemble, evidential, ddu), which
+#     fine-tune from the ImageNet weights.
+
+name: plankton
+family: dcic
+loader:
+  module: probly.datasets.torch
+  class: Plankton
+  dcic_name: Plankton
+loader_kwargs:
+  root: data
+supported_losses: [cross_entropy, zero_one]
+extraction_mode: full_network
+classifier:
+  # For family: dcic the network is built by
+  # datasets.dcic.make_resnet18_factory (torchvision ResNet-18 with a
+  # new num_classes-way head); ``architecture`` is listed for
+  # documentation only.
+  architecture: torchvision.models.resnet18
+  pretrained: true
+  pretrained_classifier_path: null
+  num_classes: 10
+training:
+  optimizer: adamw
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  batch_size: 32
+  epochs: 100
+  patience: 20
+  val_fraction: 0.1
+  num_workers: 0
+  schedule: cosine
+  augmentation:
+    horizontal_flip: true
+  # Overrides merged into the method config at fit time
+  # (fit_uncertainty.py). The wrappers that train the network
+  # (ensemble._train_member,
+  # evidential_classification._train_evidential_model,
+  # ddu._train_ddu_classifier) use SGD with a cosine schedule, the
+  # recipe shared by all methods; the overrides keep the optimizer and
+  # change only its hyperparameters, because the from-scratch lr=0.1 of
+  # the method YAMLs is too large for fine-tuning ImageNet-pretrained
+  # weights. The SGD lr (3e-3) is 10x the AdamW lr of the base
+  # classifier (3e-4), since SGD typically needs a larger learning rate
+  # than AdamW. The base classifier wrapped by MC-Dropout is trained by
+  # train_classifier.py with the AdamW settings above.
+  method_overrides:
+    epochs: 100
+    lr: 3.0e-3
+    momentum: 0.9
+    nesterov: false
+    weight_decay: 1.0e-4
+metadata:
+  num_classes: 10
+  notes: >-
+    DCIC Plankton release (Zenodo records/7180818). Native resolution
+    96x96; the DCIC adapter resizes to 224x224 to match the
+    torchvision ResNet-18 input. Test fold is rotated per seed via
+    test_fold_for_seed: seed N -> sorted_folds[N % 5].

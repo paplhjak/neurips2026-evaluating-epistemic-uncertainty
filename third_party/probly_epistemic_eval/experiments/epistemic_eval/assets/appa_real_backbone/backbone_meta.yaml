@@ -1,0 +1,35 @@
+# Metadata of the APPA-REAL feature backbone.
+#
+# Identifies the weights file ``weights.pth`` expected in this directory (the path set in
+# configs/datasets/appa_real.yaml, backbone.weights_path). Before extracting features, extract_features.py compares
+# the SHA-256 of the file with ``weights_sha256`` and stops on a mismatch. The weights file is not part of the
+# repository.
+
+architecture: torchvision.models.resnet101
+weights_file: weights.pth
+weights_sha256: e60e18fc2a35cd2ce01c9d99c1ec3e9e82c9cfc4e86b1869a12e7dcf44f4c2a6
+
+# Training-corpus tag taken from the original file name (resnet101_CSFD16_weights.pth).
+pretraining_corpus: CSFD16
+pretraining_corpus_size: unknown
+
+# State dict: 624 keys, ending at ``layer4.2.bn3.*``. The fully connected 1000-class ImageNet head was removed
+# before the checkpoint was saved, so loading requires replacing ``model.fc`` with ``nn.Identity()`` before
+# ``load_state_dict`` (as ``extract_features.py`` does) or passing ``strict=False``.
+feature_layer: layer4
+feature_dim: 2048
+
+# Standard torchvision ResNet input preprocessing; the backbone was trained with it, so the encoder without its
+# head expects it as well.
+expected_input:
+  image_size: [224, 224]
+  channels: 3
+  mean: [0.485, 0.456, 0.406]
+  std:  [0.229, 0.224, 0.225]
+  interpolation: bilinear
+
+notes: |
+  Torchvision ResNet-101 without its classification head, pretrained on facial
+  age-estimation data (corpus tag CSFD16). The pipeline does not train the
+  encoder; it uses it as a frozen feature extractor, and the MLP head is
+  trained on the cached features.

@@ -1,0 +1,35 @@
+# Evidential classification method config.
+#
+# Wraps probly's evidential_classification (Sensoy et al. 2018;
+# single-pass Dirichlet output) via
+# experiments.epistemic_eval.methods.evidential_classification.
+
+name: evidential
+method_module: experiments.epistemic_eval.methods.evidential_classification
+
+# Cache schema declaration. compute_decomposition.py reads this
+# field to dispatch to the right per-schema decomposition function.
+output_schema: evidential_alpha
+
+# Training hyperparameters. The recipe (SGD with a cosine schedule, as
+# for the CIFAR-10H base classifier in cifar10h.yaml) is shared by all
+# methods that train the network, so that the methods are compared
+# under the same training recipe. Sensoy et al. (2018) trained the
+# original evidential network with Adam; the soft-label evidential
+# cross-entropy of the wrapper is also well-posed under SGD. A
+# dataset's ``training.method_overrides`` take precedence. The wrapper
+# reads ``epochs``, ``lr``, ``momentum``, ``nesterov``,
+# ``weight_decay`` and ``optimizer`` (default SGD); ``schedule`` is
+# documentation only.
+epochs: 200
+lr: 0.1
+momentum: 0.9
+nesterov: false
+weight_decay: 5.0e-4
+schedule: cosine
+
+# Weight of the KL regularizer on wrong-class concentrations (Sensoy
+# et al. 2018, who anneal it in [0, 1]). Not read by the wrapper: the
+# training loss is the soft-label evidential cross-entropy without
+# the KL term, which 0.0 records.
+kl_lambda: 0.0

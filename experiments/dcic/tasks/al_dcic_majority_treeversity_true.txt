@@ -1,0 +1,12 @@
+treeversity_1 oracle_au 1
+treeversity_1 oracle_au 2
+treeversity_1 oracle_au 3
+treeversity_1 oracle_tu 1
+treeversity_1 oracle_tu 2
+treeversity_1 oracle_tu 3
+treeversity_6 oracle_au 1
+treeversity_6 oracle_au 2
+treeversity_6 oracle_au 3
+treeversity_6 oracle_tu 1
+treeversity_6 oracle_tu 2
+treeversity_6 oracle_tu 3

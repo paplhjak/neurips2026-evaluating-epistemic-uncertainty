@@ -1,0 +1,12 @@
+turkey ensemble_tu 1
+plankton ensemble_tu 1
+turkey ensemble_tu 2
+plankton ensemble_tu 2
+turkey ensemble_tu 3
+plankton ensemble_tu 3
+turkey evidential_tu 1
+plankton evidential_tu 1
+turkey evidential_tu 2
+plankton evidential_tu 2
+turkey evidential_tu 3
+plankton evidential_tu 3
