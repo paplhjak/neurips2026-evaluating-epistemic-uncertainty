@@ -2,8 +2,8 @@
 
 The APPA-REAL experiments of the paper. Apparent age is treated as probability estimation over the integer ages 0 to
 100 (K = 101), and the annotator distribution of each image is its conditional distribution. Heads with one hidden
-layer are trained on a frozen backbone: a ResNet-101 trained for age estimation, giving 2048-dimensional features of
-the face crops. The backbone weights are not distributed with this repository; for more information on them, please
+layer are trained on a frozen backbone: a ResNet-101 trained for age estimation on CSFD-1.6M, giving 2048-dimensional
+features of the face crops. The backbone weights are not distributed with this repository; for more information on them, please
 contact the authors. There are fifteen methods and seeds 0-4. The paper reports the absolute loss; the squared
 loss is computed alongside and also reported.
 
